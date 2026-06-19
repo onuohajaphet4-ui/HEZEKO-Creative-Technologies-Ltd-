@@ -1,0 +1,191 @@
+.navbar {
+  position: fixed;
+  top: 4;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(0, 98, 227, 0.08);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: auto;
+   
+  padding: 1rem 2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  text-decoration: none;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.logo-text h3 {
+  color: #002677;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.logo-text span {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #002677;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 0;
+  height: 2px;
+
+  background: #0062e3;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0062e3;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  text-decoration: none;
+
+  background: linear-gradient(
+    135deg,
+    #0062e3,
+    #3b82f6
+  );
+
+  color: white;
+
+  padding: 0.85rem 1.4rem;
+
+  border-radius: 12px;
+
+  font-weight: 600;
+
+  transition: 0.3s ease;
+
+  box-shadow: 0 8px 25px rgba(0, 98, 227, 0.25);
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px);
+}
+
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  color: #002677;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .nav-btn {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+    
+  }
+
+
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+
+    padding: 1.5rem 2rem;
+
+    background: white;
+
+    max-height:0;
+    overflow: hidden;
+
+    transition: 0.4s ease;
+
+    opacity: 0;
+  }
+
+  .mobile-menu.active {
+    max-height: 400px;
+    opacity: 1;
+  }
+
+  
+
+  .mobile-menu a {
+    text-decoration: none;
+    color: #002677;
+    font-weight: 500;
+  }
+
+  .mobile-btn {
+    background: #0062e3;
+    color: white !important;
+
+    padding: 0.9rem;
+    text-align: center;
+
+    border-radius: 10px;
+  }
+
+  .navbar-container{
+    padding-top: 2rem;
+    padding-bottom:0.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    height: 3vh;
+ 
+  }
+}
